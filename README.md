@@ -37,20 +37,27 @@ npx wrangler pages dev public --kv CLIPBOARD
 - 网站文件位于 `public/`，因此输出目录必须设为 `public`，不要设为仓库根目录。
 - `functions/` 目录中的 Pages Functions 会随项目一起部署，不需要另写构建命令。
 
-### 必须创建并绑定 KV
+### 必须绑定 KV
 
 共享内容存放在 Workers KV 中。部署后如果没有绑定，页面仍能打开，但无法在设备之间同步。
 
-1. 在 Cloudflare Dashboard 打开 **Storage & databases** → **KV**（或 **Workers KV**）。
-2. 创建一个 KV namespace，名称可自定，例如 `clipboard-online`。
-3. 打开该 Pages 项目，进入 **Settings** → **Bindings**（有的界面写作 **Settings** → **Functions** → **KV namespace bindings**）。
-4. 添加 KV namespace binding：
-   - **Variable name**（变量名）必须填：`CLIPBOARD`
-   - **KV namespace** 选择刚刚创建的 namespace
-5. 对 Production 和 Preview 都加上同一绑定。
-6. 绑定完成后重新部署一次，使 Functions 能读到 `CLIPBOARD`。
+本仓库的 `wrangler.toml` 含有 `pages_build_output_dir`，因此 Pages 以该文件为配置来源。生产环境和预览环境的 KV 绑定都写在这个文件里，变量名必须是 `CLIPBOARD`：
 
-仓库里的 `wrangler.toml` 只声明了 `pages_build_output_dir = "./public"`。通过 Git 连接 Pages 时，KV 绑定以控制台设置为准。
+```toml
+[[kv_namespaces]]
+binding = "CLIPBOARD"
+id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+
+[[env.preview.kv_namespaces]]
+binding = "CLIPBOARD"
+id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+
+[[env.production.kv_namespaces]]
+binding = "CLIPBOARD"
+id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+```
+
+只在控制台或 API 里给项目加绑定不够：生产部署会按 `wrangler.toml` 覆盖这些设置。如果以后更换 KV namespace，需要改上述 `id`，再重新部署。
 
 部署成功后，Cloudflare 会提供 `*.pages.dev` 地址。之后每次推送到 `main` 都会自动重新部署。
 
