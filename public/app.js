@@ -10,8 +10,11 @@ let applyingRemote = false;
 let saveTimer = 0;
 
 function resizeSheet() {
+  const x = window.scrollX;
+  const y = window.scrollY;
   sheet.style.height = "auto";
   sheet.style.height = `${Math.max(sheet.scrollHeight, window.innerHeight)}px`;
+  window.scrollTo(x, y);
 }
 
 function scheduleSave() {
@@ -60,14 +63,16 @@ async function loadContent() {
     if (!response.ok) return;
     const payload = await response.json();
     if (dirty) return;
-    if (payload.version >= version) {
-      text = payload.text || "";
-      version = payload.version || 0;
-      applyingRemote = true;
-      sheet.value = text;
-      applyingRemote = false;
-      resizeSheet();
-    }
+    const nextText = payload.text || "";
+    const nextVersion = payload.version || 0;
+    if (nextVersion < version) return;
+    if (nextVersion === version && nextText === text) return;
+    text = nextText;
+    version = nextVersion;
+    applyingRemote = true;
+    sheet.value = text;
+    applyingRemote = false;
+    resizeSheet();
   } catch {
     // The page remains usable even if the first load fails.
   }
