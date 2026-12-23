@@ -1,18 +1,20 @@
 # Clipboard_Online
 
-一个单页剪贴簿网站：在仿旧式公用电话亭电话簿的页面上自由输入、复制和粘贴文字。没有账号、分享、后端存储或其他工具。
+一个空白页面剪贴簿：打开后即可在整页输入、复制和粘贴文字。内容会随输入变长，浏览器页面可以向下滚动。文字保存在 Cloudflare 上，其他设备打开同一页面会看到相同内容。没有账号、广告或其他工具。
 
-页面内容不会加密，也不会上传到任何服务器。文字只停留在当前浏览器的输入框里。
+页面内容不会加密。
 
 ## 本地预览
 
-这是纯静态站点，不需要安装依赖或执行构建。在仓库根目录启动任意静态文件服务即可，例如：
+页面本身是静态文件，但共享保存依赖 Cloudflare Pages Functions 和 KV。只开普通静态服务器时，页面可以打开，但无法把内容存到服务器。
+
+本地完整预览需要 Node.js，并在仓库根目录执行：
 
 ```bash
-python3 -m http.server 8080 --directory public
+npx wrangler pages dev public --kv CLIPBOARD
 ```
 
-然后打开 <http://localhost:8080>。
+然后打开命令输出里的本地地址。`--kv CLIPBOARD` 会在本地模拟名为 `CLIPBOARD` 的 KV 绑定。
 
 ## 部署到 Cloudflare Pages
 
@@ -33,12 +35,28 @@ python3 -m http.server 8080 --directory public
 
 - 本站没有编译步骤。构建命令留空也可以；如果控制台要求必须填写，使用 `exit 0`。
 - 网站文件位于 `public/`，因此输出目录必须设为 `public`，不要设为仓库根目录。
-- 部署成功后，Cloudflare 会提供 `*.pages.dev` 地址。之后每次推送到 `main` 都会自动重新部署。
+- `functions/` 目录中的 Pages Functions 会随项目一起部署，不需要另写构建命令。
 
-仓库中的 `wrangler.toml` 已写明 `pages_build_output_dir = "./public"`，便于使用 Wrangler 时指向同一输出目录。通过 Git 连接 Pages 时，仍以控制台里的上述设置为准。
+### 必须创建并绑定 KV
+
+共享内容存放在 Workers KV 中。部署后如果没有绑定，页面仍能打开，但无法在设备之间同步。
+
+1. 在 Cloudflare Dashboard 打开 **Storage & databases** → **KV**（或 **Workers KV**）。
+2. 创建一个 KV namespace，名称可自定，例如 `clipboard-online`。
+3. 打开该 Pages 项目，进入 **Settings** → **Bindings**（有的界面写作 **Settings** → **Functions** → **KV namespace bindings**）。
+4. 添加 KV namespace binding：
+   - **Variable name**（变量名）必须填：`CLIPBOARD`
+   - **KV namespace** 选择刚刚创建的 namespace
+5. 对 Production 和 Preview 都加上同一绑定。
+6. 绑定完成后重新部署一次，使 Functions 能读到 `CLIPBOARD`。
+
+仓库里的 `wrangler.toml` 只声明了 `pages_build_output_dir = "./public"`。通过 Git 连接 Pages 时，KV 绑定以控制台设置为准。
+
+部署成功后，Cloudflare 会提供 `*.pages.dev` 地址。之后每次推送到 `main` 都会自动重新部署。
 
 ## 使用说明
 
-- 在右侧（手机上为整页）备忘区域输入文字。
-- 使用系统或浏览器自带的复制、粘贴即可，包括键盘快捷键和右键菜单。
-- 页面不会拦截粘贴。
+- 点击页面任意位置即可输入。
+- 使用系统或浏览器自带的复制、粘贴即可，包括键盘快捷键和右键菜单。页面不会拦截粘贴。
+- 内容变长后，使用浏览器页面滚动查看。
+- 输入后会很快写到服务器。其他已打开的页面会定期刷新，从而看到新内容。

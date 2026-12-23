@@ -1,4 +1,5 @@
 # Cloudflare Pages: static files live in ./public
+# Create a KV namespace and bind it as CLIPBOARD in the Pages dashboard.
 name = "clipboard-online"
 compatibility_date = "2026-12-23"
 pages_build_output_dir = "./public"
