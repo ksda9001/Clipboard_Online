@@ -1,5 +1,18 @@
 # Cloudflare Pages: static files live in ./public
-# Create a KV namespace and bind it as CLIPBOARD in the Pages dashboard.
+# pages_build_output_dir makes this file the source of truth for Pages config.
+# Production and preview bindings come from here, not from dashboard/API edits.
 name = "clipboard-online"
 compatibility_date = "2026-12-23"
 pages_build_output_dir = "./public"
+
+[[kv_namespaces]]
+binding = "CLIPBOARD"
+id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+
+[[env.preview.kv_namespaces]]
+binding = "CLIPBOARD"
+id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+
+[[env.production.kv_namespaces]]
+binding = "CLIPBOARD"
+id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
