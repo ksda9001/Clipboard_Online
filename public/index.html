@@ -4,54 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>电话亭剪贴簿</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="fonts.css">
+  <title>text</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="booth">
-    <div class="booth-wall booth-wall-left" aria-hidden="true"></div>
-    <div class="booth-wall booth-wall-right" aria-hidden="true"></div>
-    <div class="booth-glass" aria-hidden="true"></div>
-    <div class="booth-lamp" aria-hidden="true"></div>
-
-    <main class="book">
-      <div class="chain" aria-hidden="true">
-        <span class="chain-bracket"></span>
-        <span class="link"></span>
-        <span class="link"></span>
-        <span class="link"></span>
-        <span class="link"></span>
-        <span class="link"></span>
-        <span class="link"></span>
-        <span class="chain-ring"></span>
-      </div>
-      <div class="cover-spine" aria-hidden="true"></div>
-      <div class="page-stack page-stack-left" aria-hidden="true"></div>
-      <div class="page-stack page-stack-right" aria-hidden="true"></div>
-
-      <div class="spread">
-        <section class="page page-directory" aria-hidden="true">
-          <div class="blank-columns">
-            <div class="blank-col"></div>
-            <div class="blank-col"></div>
-          </div>
-        </section>
-
-        <section class="page page-notes">
-          <label class="sr-only" for="clipboard">剪贴内容</label>
-          <textarea
-            id="clipboard"
-            name="clipboard"
-            spellcheck="true"
-            autocomplete="off"
-            autocapitalize="off"
-            placeholder=" "
-          ></textarea>
-        </section>
-      </div>
-    </main>
-  </div>
+  <label class="sr-only" for="sheet">剪贴内容</label>
+  <textarea
+    id="sheet"
+    spellcheck="true"
+    autocomplete="off"
+    autocapitalize="off"
+    placeholder=" "
+  ></textarea>
+  <script src="app.js"></script>
 </body>
 </html>
