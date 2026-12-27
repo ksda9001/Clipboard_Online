@@ -6,6 +6,29 @@ A shared, account-free text clipboard. Open the same page on multiple devices to
 
 **This is public, mutable, unencrypted text.** Anyone with the page can read or change it. Do not paste secrets, personal information or an only copy of valuable text.
 
+## Three-minute local walkthrough
+
+Use this for short public text transfer or experiments, not confidential notes, private collaborative work or atomic multi-user editing. With Node.js 20+ installed, run:
+
+```bash
+git clone https://github.com/ksda9001/Clipboard_Online.git
+cd Clipboard_Online
+# Select the feature branch while its PR is open; skip after merge
+git switch dot/clipboard-reliability-seo-20261227
+npx wrangler pages dev public --kv CLIPBOARD
+```
+
+Open the printed local HTTP address in two tabs. Once A's initial load succeeds, enter `local-demo: hello` and wait for saved status; B can read the same text on a subsequent visible refresh. Never write-test the hosted preview because its KV namespace is shared with production.
+
+| Symptom | What to do |
+|---|---|
+| Initial load fails | Check local Pages Functions, CLIPBOARD binding and network; do not edit before a successful load. |
+| Conflict | Compare and reconcile both versions, then explicitly save. Keep an independent copy if uncertain. |
+| B does not change | Check save status, visible refresh, and that both clients target the same namespace. |
+| Too long / unsynced | Keep a local backup, shorten the text and retry. |
+
+Source: [page](public/index.html), [client](public/app.js), [API](functions/api/book.js), [tests](tests/clipboard.test.mjs).
+
 ## Usage
 
 - Wait for successful initial loading before editing. Use the browser's native keyboard/context-menu copy and paste; scroll as the content grows.
