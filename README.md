@@ -1,5 +1,9 @@
 # Clipboard_Online
 
+[English](README.en.md)
+
+**公开共享、无需登录、跨设备同步。** 任何访客均可阅读和编辑同一份文字；请不要写入私密或重要且无备份的内容。本文记录当前功能分支的实现，合并部署前请在独立本地环境验证。
+
 一个空白页面剪贴簿：打开后即可在整页输入、复制和粘贴文字。内容会随输入变长，浏览器页面可以向下滚动。文字保存在 Cloudflare 上，其他设备打开同一页面会看到相同内容。没有账号、广告或其他工具。
 
 页面内容不会加密。
@@ -46,15 +50,15 @@ npx wrangler pages dev public --kv CLIPBOARD
 ```toml
 [[kv_namespaces]]
 binding = "CLIPBOARD"
-id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+id = "<your-existing-kv-namespace-id>"
 
 [[env.preview.kv_namespaces]]
 binding = "CLIPBOARD"
-id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+id = "<your-existing-kv-namespace-id>"
 
 [[env.production.kv_namespaces]]
 binding = "CLIPBOARD"
-id = "c0e573f0aaad43a98dcf8a5bcc0d7da7"
+id = "<your-existing-kv-namespace-id>"
 ```
 
 只在控制台或 API 里给项目加绑定不够：生产部署会按 `wrangler.toml` 覆盖这些设置。如果以后更换 KV namespace，需要改上述 `id`，再重新部署。
