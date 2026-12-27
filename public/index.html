@@ -4,35 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>text</title>
-  <meta name="description" content="空白页面，可在整页输入、复制和粘贴文字。保存的文字会显示在其他打开同一页面的设备上。">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://clipboard-online.pages.dev/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:site_name" content="text">
-  <meta property="og:title" content="text">
-  <meta property="og:description" content="空白页面，可在整页输入、复制和粘贴文字。保存的文字会显示在其他打开同一页面的设备上。">
-  <meta property="og:url" content="https://clipboard-online.pages.dev/">
-  <meta property="og:image" content="https://clipboard-online.pages.dev/apple-touch-icon.png">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="text">
-  <meta name="twitter:description" content="空白页面，可在整页输入、复制和粘贴文字。保存的文字会显示在其他打开同一页面的设备上。">
-  <meta name="twitter:image" content="https://clipboard-online.pages.dev/apple-touch-icon.png">
+  <title>在线剪贴簿 | Clipboard Online</title>
+  <meta name="description" content="跨设备共享纯文本的在线剪贴簿，无需注册。">
+  <meta name="robots" content="noindex,follow">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <label class="sr-only" for="sheet">剪贴内容</label>
-  <textarea
-    id="sheet"
-    spellcheck="true"
-    autocomplete="off"
-    autocapitalize="off"
-    placeholder=" "
-  ></textarea>
-  <script src="app.js"></script>
+  <header class="toolbar">
+    <div><strong>在线剪贴簿</strong> <a href="/about">使用说明</a></div>
+    <p id="status" role="status" aria-live="polite">正在加载共享内容…</p>
+  </header>
+  <noscript><p class="notice">需要启用 JavaScript 才能读取和保存共享内容。未启用时不会尝试保存。</p></noscript>
+  <section id="conflict" class="notice" hidden aria-labelledby="conflict-heading">
+    <h2 id="conflict-heading">其他设备已更新此页面</h2>
+    <p>自动保存已暂停。下方为服务器返回的版本；你的编辑仍保留在主输入框。请复制备份或将需要保留的文字手动合并，再选择如何继续。</p>
+    <label for="remote-sheet">服务器版本（只读）</label>
+    <textarea id="remote-sheet" readonly></textarea>
+    <div class="actions">
+      <button id="keep-editing" type="button">保存已合并的主输入框</button>
+      <button id="load-remote" type="button">加载服务器版本（丢弃本地编辑）</button>
+    </div>
+  </section>
+  <main data-nosnippet>
+    <label class="sr-only" for="sheet">剪贴内容</label>
+    <textarea
+      id="sheet"
+      readonly
+      spellcheck="true"
+      autocomplete="off"
+      autocapitalize="off"
+      aria-describedby="status"
+      placeholder=" "
+    ></textarea>
+  </main>
+  <script src="/app.js" defer></script>
 </body>
 </html>
