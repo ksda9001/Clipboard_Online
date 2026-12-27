@@ -8,6 +8,29 @@
 
 页面内容不会加密。
 
+## 三分钟上手（在本地测试，不写在线剪贴板）
+
+为转移短文字或测试文本使用；需要保密、独立私有笔记或强一致多人编辑时，请选其他工具。安装 Node.js 20+，复制以下命令：
+
+```bash
+git clone https://github.com/ksda9001/Clipboard_Online.git
+cd Clipboard_Online
+# 当前 PR 尚未合并时切换到功能分支；合并后跳过此行
+git switch dot/clipboard-reliability-seo-20261227
+npx wrangler pages dev public --kv CLIPBOARD
+```
+
+打开终端中的 HTTP 本地地址，并开两个浏览器标签页。等首次加载成功，在 A 输入 `local-demo: hello` 并等待保存成功；B 处于可见状态时稍后即可读取。不要用部署预览做写入实验（它与生产共用 KV）。当前客户端 350ms 防抖、约 2.5 秒可见页面刷新；KV 最终一致性使跨设备延迟不固定；文字上限 500,000 字符。
+
+| 现象 | 处理 |
+|---|---|
+| 首次加载失败 | 检查本地 Pages Functions、CLIPBOARD 绑定及网络，成功前不要编辑。 |
+| 保存冲突 | 将本地文稿与服务器版本对照并合并，只有确认后保存；不确定先复制本地稿到安全位置。 |
+| B 无变化 | 检查保存状态、可见页刷新及命名空间是否相同。 |
+| 长文本超限/未同步 | 留存本地副本，缩减后再编辑。 |
+
+源码入口：[页面](public/index.html)、[客户端](public/app.js)、[API](functions/api/book.js)、[测试](tests/clipboard.test.mjs)。
+
 ## 本地预览
 
 页面本身是静态文件，但共享保存依赖 Cloudflare Pages Functions 和 KV。只开普通静态服务器时，页面可以打开，但无法把内容存到服务器。
